@@ -8,8 +8,8 @@ public class GamePane extends Pane {
     private Player player;
 
     public GamePane() {
-        player = new Player();
         gamePane = this;
+        player = new Player();
         startScene();
     }
 
