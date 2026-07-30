@@ -1,6 +1,8 @@
 package player;
 
+import actions.Shoot;
 import javafx.animation.AnimationTimer;
+import javafx.geometry.Bounds;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -12,6 +14,7 @@ public class Player extends Rectangle {
 
     public Player() {
         super(225, 600, 50, 50);
+        gamePane = GamePane.getGamePane();
         setFill(Color.MAGENTA);
         startAction();
         animatePlayer();
@@ -45,12 +48,18 @@ public class Player extends Rectangle {
                 if (e.getCode() == KeyCode.D || e.getCode() == KeyCode.RIGHT) {
                     moveRight = false;
                 }
+
+                if(e.getCode() == KeyCode.SPACE) shooting();
             });
     }
 
-    private void move() {
-        gamePane = GamePane.getGamePane();
+    private void shooting() {
+        Bounds posPlayer = this.getBoundsInParent();
+        Shoot shoot = new Shoot(posPlayer.getCenterX(), posPlayer.getMinY());
+        gamePane.getChildren().add(shoot);
+    }
 
+    private void move() {
         if(moveLeft && getBoundsInParent().getMinX() > 0) {
             setLayoutX(getLayoutX() - 3);
         }
