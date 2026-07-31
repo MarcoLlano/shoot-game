@@ -54,9 +54,12 @@ public class Player extends Rectangle {
     }
 
     private void shooting() {
-        Bounds posPlayer = this.getBoundsInParent();
-        Shoot shoot = new Shoot(posPlayer.getCenterX(), posPlayer.getMinY());
-        gamePane.getChildren().add(shoot);
+        if(Shoot.getNShoots() < 3) {
+            Bounds posPlayer = this.getBoundsInParent();
+            Shoot shoot = new Shoot(posPlayer.getCenterX(), posPlayer.getMinY());
+            gamePane.getChildren().add(shoot);
+        }
+        
     }
 
     private void move() {
