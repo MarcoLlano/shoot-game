@@ -2,6 +2,7 @@ package pane;
 
 import javafx.scene.layout.Pane;
 import player.Player;
+import enemies.CreateEnemies;
 
 public class GamePane extends Pane {
     private static GamePane gamePane;
@@ -11,6 +12,7 @@ public class GamePane extends Pane {
         gamePane = this;
         player = new Player();
         startScene();
+        CreateEnemies.Start();
     }
 
     private void startScene() {
